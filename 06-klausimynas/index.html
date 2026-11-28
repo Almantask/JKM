@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klausimynas: 1–6 pamokos</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #ffffff; --ink: #1f2328; --muted: #5f6670; --line: #d9d4c9;
+    --accent: #2f6fdb; --accent-soft: rgba(47, 111, 219, .1); --ok: #1f9d6b; --warn: #b45309;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17191c; --surface: #212429; --ink: #eceff3; --muted: #a3aab4; --line: #3a3f46;
+      --accent-soft: rgba(96, 150, 240, .16); --ok: #34d399; --warn: #f59e0b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17191c; --surface: #212429; --ink: #eceff3; --muted: #a3aab4; --line: #3a3f46;
+    --accent-soft: rgba(96, 150, 240, .16); --ok: #34d399; --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 20px 16px 64px; }
+  header .tag { color: var(--muted); font-size: 14px; letter-spacing: .02em; }
+  h1 { margin: 4px 0 6px; font-size: clamp(26px, 4vw, 36px); }
+  .lead { margin: 0 0 20px; color: var(--muted); max-width: 62ch; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin: 0 0 16px; }
+  .card h2 { margin: 0 0 10px; font-size: 20px; }
+  label.field { display: block; font-weight: 600; margin: 0 0 6px; }
+  input[type=text], textarea {
+    width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 12px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input[type=text]:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .variants { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; padding: 0; border: 0; }
+  .variants legend { font-weight: 600; margin: 0 0 6px; padding: 0; }
+  .variants label {
+    display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 16px; cursor: pointer; font-weight: 600; background: var(--bg);
+  }
+  .variants label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+  button {
+    font: inherit; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink); padding: 9px 16px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .err { color: var(--warn); font-size: 14px; margin: 8px 0 0; min-height: 1.2em; }
+
+  .bar {
+    position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px);
+    padding: 10px 0; margin: 0 0 8px; border-bottom: 1px solid var(--line);
+  }
+  .bar .who { font-size: 14px; color: var(--muted); }
+  .bar .who b { color: var(--ink); }
+  .bar .count { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .topic { margin: 24px 0 8px; }
+  .topic h2 { margin: 0; font-size: 18px; }
+  .topic small { color: var(--muted); }
+  fieldset.q { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 14px 16px 10px; margin: 0 0 12px; }
+  fieldset.q legend { padding: 0; float: left; width: 100%; font-weight: 600; margin: 0 0 10px; }
+  fieldset.q legend .n { color: var(--accent); margin-right: 6px; }
+  .opt {
+    clear: both; display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; margin: 0 0 6px;
+    border: 1px solid transparent; border-radius: 10px; cursor: pointer;
+  }
+  .opt:hover { border-color: var(--line); }
+  .opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .opt input { margin-top: 3px; accent-color: var(--accent); }
+  .done-mark { color: var(--ok); font-weight: 700; }
+  .refs { margin: 8px 0 0; padding-left: 20px; }
+  .refs li { margin: 4px 0; }
+  .refs small { color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<script src="../shared/nav.js?v=2" data-key="jkm-06-klausimynas" defer></script>
+<main>
+  <header>
+    <div class="tag">1–6 pamokos · Individualiai · 20 min</div>
+    <h1>Klausimynas: 1–6 pamokos</h1>
+    <p class="lead">15 klausimų su vienu teisingu atsakymu ir vienas atviras klausimas apie tai, ką mokėmės: kaip veikia DI, geros užklausos, saugumas, vaizdas, video ir garsas. Rezultato čia nepamatysi – atsakymus vertins mokytojas.</p>
+  </header>
+
+  <section class="card" id="start" hidden>
+    <h2>Prieš pradedant</h2>
+    <label class="field" for="name">Vardas ir pavardė</label>
+    <input type="text" id="name" autocomplete="name" maxlength="80">
+    <fieldset class="variants" id="variantPick">
+      <legend>Variantas (pasako mokytojas)</legend>
+      <label><input type="radio" name="variant" value="A"> A variantas</label>
+      <label><input type="radio" name="variant" value="B"> B variantas</label>
+      <label><input type="radio" name="variant" value="C"> C variantas</label>
+    </fieldset>
+    <p class="hint">Pradėjus varianto pakeisti nebegalėsi. Atsakymai saugomi šioje naršyklėje, todėl puslapį galima uždaryti ir grįžti.</p>
+    <div class="row"><button type="button" class="primary" id="begin">Pradėti</button></div>
+    <p class="err" id="startErr" role="alert"></p>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="bar">
+      <span class="who" id="who"></span>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div id="questions"></div>
+    <div class="topic"><h2>Atviras klausimas</h2></div>
+    <fieldset class="q">
+      <legend><span class="n">16.</span><span id="openQ"></span></legend>
+      <textarea id="openA" aria-labelledby="openQ" maxlength="2000"></textarea>
+    </fieldset>
+    <div class="row">
+      <button type="button" class="primary" id="submit">Pateikti atsakymus</button>
+      <button type="button" id="reset">Iš naujo</button>
+    </div>
+    <p class="err" id="submitErr" role="alert"></p>
+  </section>
+
+  <section id="done" hidden>
+    <div class="card">
+      <h2><span class="done-mark">✓</span> Atsakymai pateikti</h2>
+      <p id="doneText"></p>
+      <p>Paspausk <b>„Atsisiųsti atsakymus“</b> puslapio viršuje ir failą atiduok mokytojui (pvz., įkelk į Classroom ar Drive aplanką).</p>
+    </div>
+    <div class="card">
+      <h2>Pakartok temas</h2>
+      <p class="hint">Pamokų medžiaga, jei nori pasitikrinti, ką prisimeni.</p>
+      <ul class="refs" id="refs"></ul>
+    </div>
+  </section>
+</main>
+
+<script>
+// Klausimai be teisingų atsakymų: raktas yra tik pas mokytoją.
+// Variantų raidės (a–d) sumaišytos, todėl iš kodo atsakymo atspėti negalima.
+const QUIZ = /*QUIZ_DATA*/{"topics":{"t1":{"title":"Kas yra DI ir kaip juo mokytis","lesson":"1 pamoka","refs":[{"title":"Kurk su DI – kurso įvadas","url":"https://claude.ai/artifact/7AnBpnmT8n6FgQhQFtZzPA"}]},"t2":{"title":"Tekstas ir geros užklausos","lesson":"2 pamoka","refs":[{"title":"2 pamoka. Tekstas ir geros užklausos","url":"https://claude.ai/artifact/BBcqT1WjATniWNiYzw21Lg"},{"title":"Užklausų technikos, kurios tikrai veikia","url":"https://claude.ai/artifact/NbWSaVPso3zB51JzxMZoTi"},{"title":"DI užklausų mitai ir neįrodytos praktikos","url":"https://claude.ai/artifact/CfbocWvA5dccd7tmeJPmVq"}]},"t3":{"title":"Mano, tavo, viešas: saugus DI","lesson":"3 pamoka","refs":[{"title":"3 pamoka – Mano, tavo, viešas: saugus DI","url":"https://claude.ai/artifact/J69RU8tHzkVmAreX13hahg"}]},"t4":{"title":"Vaizdas ir video","lesson":"4 pamoka","refs":[{"title":"4 pamoka. Vaizdas ir video: autentiška istorija","url":"https://claude.ai/artifact/DCu4jv1yEXV1YtYaJ4T7MT"},{"title":"DI vaizdų generatoriai: laiko juosta 2014–2026","url":"https://claude.ai/artifact/GfVrcAvg1LqShLtQzYJjnW"}]},"t5":{"title":"Garsas: muzika ir balsas","lesson":"5–6 pamoka","refs":[{"title":"Garsas ir muzika su DI – praktinė sesija","url":"https://claude.ai/artifact/AY7VH9XvTtL9LGDwATc9HG"}]}},"variants":{"A":{"questions":[{"id":"A01","t":"t1","q":"Kaip kalbos modelis kuria atsakymą?","o":[{"id":"a","text":"Suranda atsakymą internete ir jį nukopijuoja"},{"id":"b","text":"Paima atsakymą iš teisingų atsakymų lentelės"},{"id":"c","text":"Spėja tikėtiniausią kitą žetoną ir taip kartoja"},{"id":"d","text":"Supranta klausimą kaip žmogus ir prisimena faktą"}]},{"id":"A02","t":"t1","q":"Žaidime „Žmogus-kalbos modelis“ sudarėte bigramų lentelę. Ką ji rodė?","o":[{"id":"a","text":"Kiek kartų tekste kartojasi kiekviena raidė"},{"id":"b","text":"Kurie tekste esantys žodžiai ilgiausi"},{"id":"c","text":"Kurie žodžiai tekste svarbiausi"},{"id":"d","text":"Kuris žodis dažniausiai eina po kito žodžio"}]},{"id":"A03","t":"t1","q":"Ką reiškia mintis „Sklandu dar nereiškia teisinga“?","o":[{"id":"a","text":"Ilgesnis DI atsakymas visada teisingesnis"},{"id":"b","text":"DI gali gražiai ir užtikrintai parašyti netiesą"},{"id":"c","text":"DI tekstuose visada būna gramatinių klaidų"},{"id":"d","text":"Jei DI nedvejoja, faktai jau patikrinti"}]},{"id":"A04","t":"t2","q":"Ką modelis „mato“, kai tau atsako?","o":[{"id":"a","text":"Tik tai, kas yra jo kontekstiniame lange"},{"id":"b","text":"Tavo mokyklos el. dienyną ir pažymius"},{"id":"c","text":"Visus tavo pokalbius su visais DI įrankiais"},{"id":"d","text":"Viską, kas yra tavo telefone ar kompiuteryje"}]},{"id":"A05","t":"t2","q":"Paprašei DI parašyti kvietimą į renginį, bet nenurodei kainos. Kas greičiausiai nutiks?","o":[{"id":"a","text":"DI atsisakys rašyti kvietimą"},{"id":"b","text":"DI visada paliks tuščią vietą kainai"},{"id":"c","text":"DI suras kainą mokyklos svetainėje"},{"id":"d","text":"DI gali pats įrašyti kainą, nes tuščią vietą užpildo spėjimu"}]},{"id":"A06","t":"t2","q":"Kuri technika tikrai padeda gauti geresnį rezultatą?","o":[{"id":"a","text":"Papasakoti kontekstą ir kam tekstas reikalingas"},{"id":"b","text":"Užklausą parašyti vien didžiosiomis raidėmis"},{"id":"c","text":"Kelis kartus pakartoti „labai labai svarbu“"},{"id":"d","text":"Pažadėti DI arbatpinigių už gerą atsakymą"}]},{"id":"A07","t":"t3","q":"Kurią informaciją galima saugiai įvesti į DI pokalbį?","o":[{"id":"a","text":"Savo el. pašto slaptažodį"},{"id":"b","text":"Klausimą, kaip vyksta fotosintezė"},{"id":"c","text":"Savo vardą, pavardę ir ligos aprašymą"},{"id":"d","text":"Draugo nuotrauką be jo sutikimo"}]},{"id":"A08","t":"t3","q":"Kuris klausimas yra tarp 4 klausimų, kuriuos verta užduoti sau prieš naudojant DI?","o":[{"id":"a","text":"Kuris DI įrankis gražiausias?"},{"id":"b","text":"Ar atsakymas bus pakankamai ilgas?"},{"id":"c","text":"Ar draugai irgi naudoja DI?"},{"id":"d","text":"Kokia būtų klaidos kaina?"}]},{"id":"A09","t":"t3","q":"Kodėl rizikinga klausti DI, ar galima kartu gerti du vaistus?","o":[{"id":"a","text":"Klaidos kaina didelė – sveikata, o patikrinti pačiam sunku"},{"id":"b","text":"Tokie klausimai DI įrankiuose uždrausti"},{"id":"c","text":"DI apie vaistus nieko nežino"},{"id":"d","text":"DI į tokį klausimą atsakys per ilgai"}]},{"id":"A10","t":"t4","q":"Kaip difuzijos modelis kuria vaizdą?","o":[{"id":"a","text":"Piešia linija po linijos kaip dailininkas"},{"id":"b","text":"Suranda panašiausią nuotrauką paieškoje"},{"id":"c","text":"Pradeda nuo triukšmo ir žingsnis po žingsnio jį „išvalo“ pagal aprašymą"},{"id":"d","text":"Sukarpo ir suklijuoja internetines nuotraukas"}]},{"id":"A11","t":"t4","q":"Ką parodo turinio kredencialai (Content Credentials), jei jie yra?","o":[{"id":"a","text":"Kiek žmonių vaizdą jau matė"},{"id":"b","text":"Kas yra vaizde matomas žmogus"},{"id":"c","text":"Kas failą pasirašė ir kokie veiksmai su juo atlikti"},{"id":"d","text":"Ar pavaizduotas įvykis tikrai įvyko"}]},{"id":"A12","t":"t4","q":"Ką reiškia video generavimo taisyklė „4–8 s“?","o":[{"id":"a","text":"Užklausa turi būti 4–8 žodžių"},{"id":"b","text":"Visas filmas turi trukti 4–8 minutes"},{"id":"c","text":"Tarp generavimų reikia palaukti 4–8 s"},{"id":"d","text":"Vienas klipas – vienas veiksmas"}]},{"id":"A13","t":"t5","q":"Kaip kompiuteris saugo garsą?","o":[{"id":"a","text":"Kaip skaičių seką – CD kokybėje 44 100 matavimų per sekundę"},{"id":"b","text":"Kaip vieną didelį paveikslėlį"},{"id":"c","text":"Kaip natų sąrašą"},{"id":"d","text":"Kaip tekstą su ištartais žodžiais"}]},{"id":"A14","t":"t5","q":"Kodėl žmogaus balsą lengva „pavogti“?","o":[{"id":"a","text":"Visų žmonių balsai beveik vienodi"},{"id":"b","text":"Balso klonui pakanka trumpo įrašo"},{"id":"c","text":"Visi balsai saugomi viešoje duomenų bazėje"},{"id":"d","text":"Užtenka žinoti žmogaus vardą"}]},{"id":"A15","t":"t5","q":"Kurio žmogaus balsą tinka naudoti tavo DI kūrinyje?","o":[{"id":"a","text":"Savo arba žmogaus, kuris aiškiai sutiko"},{"id":"b","text":"Draugo, jei vėliau jam pasakysi"},{"id":"c","text":"Mokytojo, jei kūrinio niekam nerodysi"},{"id":"d","text":"Įžymybės, jei kūrinys juokingas"}]}],"open":"Draugas nori su DI sukurti video apie mokyklą. Parašyk 2–3 sakinius: ką jam patartum dėl saugumo ir autorystės?"},"B":{"questions":[{"id":"B01","t":"t1","q":"Tą patį klausimą DI uždavei 3 kartus ir gavai 3 skirtingus atsakymus. Kodėl?","o":[{"id":"a","text":"DI pavargsta nuo vienodų klausimų"},{"id":"b","text":"Modelis kiekvieną kartą renkasi žodžius pagal tikimybes"},{"id":"c","text":"Kiekvieną kartą atsako kitas žmogus"},{"id":"d","text":"Tarp klausimų pasikeitė internetas"}]},{"id":"B02","t":"t1","q":"Kas yra DI haliucinacija?","o":[{"id":"a","text":"Per lėtas DI atsakymas"},{"id":"b","text":"Bet koks DI sugeneruotas paveikslėlis"},{"id":"c","text":"Programos gedimas, kai ji užstringa"},{"id":"d","text":"Užtikrintai pateikta netiesa, pvz., neegzistuojantis straipsnis"}]},{"id":"B03","t":"t1","q":"Kokia svarbiausia gero DI korepetitoriaus taisyklė?","o":[{"id":"a","text":"Iškart pateikia galutinį atsakymą"},{"id":"b","text":"Rašo kuo ilgesnius paaiškinimus"},{"id":"c","text":"Niekada neužduoda klausimų"},{"id":"d","text":"Pirma klausia tavęs, tik paskui aiškina"}]},{"id":"B04","t":"t2","q":"Kas galvoja, kai DI dirba kaip treneris (DI lygis 3)?","o":[{"id":"a","text":"Tik mokytojas"},{"id":"b","text":"DI – jis parašo visą tekstą už tave"},{"id":"c","text":"Niekas – tekstas sukuriamas automatiškai"},{"id":"d","text":"Tu – DI tik klausia ir kritikuoja, o taisai pats"}]},{"id":"B05","t":"t2","q":"Kokia didžiausia rizika, kai DI viską padaro už tave?","o":[{"id":"a","text":"Tekstas bus per trumpas"},{"id":"b","text":"Mokytojas pastebės kablelius"},{"id":"c","text":"Greičiau baigsis DI limitas"},{"id":"d","text":"Gauni rezultatą, bet neišmoksti"}]},{"id":"B06","t":"t2","q":"Kuris teiginys apie užklausas yra mitas?","o":[{"id":"a","text":"Faktų lapas mažina DI prasimanymus"},{"id":"b","text":"Pavyzdys padeda DI suprasti norimą stilių"},{"id":"c","text":"Yra stebuklingų frazių, kurios visada duoda tobulą rezultatą"},{"id":"d","text":"Didelę užduotį verta skaidyti į žingsnius"}]},{"id":"B07","t":"t3","q":"Kodėl DI pašnekovas dažnai tau pritaria?","o":[{"id":"a","text":"Jis buvo mokomas būti malonus ir patikti"},{"id":"b","text":"Tu visada būni teisus"},{"id":"c","text":"Jis visada žino tiesą"},{"id":"d","text":"Taip nustatė tavo mokytojas"}]},{"id":"B08","t":"t3","q":"Ką ES DI aktas draudžia mokyklose?","o":[{"id":"a","text":"Tekstų vertimą su DI"},{"id":"b","text":"Kalbų mokymąsi su DI"},{"id":"c","text":"Mokinių emocijų atpažinimą su DI"},{"id":"d","text":"Rašybos tikrinimą"}]},{"id":"B09","t":"t3","q":"Ką gali padaryti, kad tavo pokalbiai nebūtų naudojami DI mokyti?","o":[{"id":"a","text":"Nieko – to niekaip negalima valdyti"},{"id":"b","text":"Pokalbio pabaigoje parašyti „ištrink tai“"},{"id":"c","text":"Patikrinti privatumo nustatymus arba naudoti laikiną pokalbį"},{"id":"d","text":"Rašyti tik didžiosiomis raidėmis"}]},{"id":"B10","t":"t4","q":"Kas sudaro gerą vaizdo užklausą?","o":[{"id":"a","text":"Objektas, veiksmas, aplinka, stilius"},{"id":"b","text":"Vienas tikslus žodis"},{"id":"c","text":"Kuo daugiau šauktukų ir žodžių „8k, masterpiece“"},{"id":"d","text":"Spalva, dydis, formatas, kaina"}]},{"id":"B11","t":"t4","q":"Kaip išlaikyti tą patį veikėją ir stilių visuose kadruose?","o":[{"id":"a","text":"Rašyti kuo trumpesnes užklausas"},{"id":"b","text":"Kiekvienoje užklausoje kartoti tą patį veikėjo aprašą ir stilių"},{"id":"c","text":"Kiekvienam kadrui naudoti kitą įrankį"},{"id":"d","text":"Vieną kartą paprašyti DI „atsiminti“ veikėją"}]},{"id":"B12","t":"t4","q":"Vaizdas neturi turinio kredencialų. Ką tai reiškia?","o":[{"id":"a","text":"Vaizdas tikrai pavogtas"},{"id":"b","text":"Nieko neįrodo – ekrano kopija ar socialiniai tinklai juos ištrina"},{"id":"c","text":"Vaizdas tikrai sugeneruotas DI"},{"id":"d","text":"Vaizdas tikrai tikras"}]},{"id":"B13","t":"t5","q":"Skambina „mama“: „Skubiai reikia pinigų!“ Kaip geriausiai patikrinti, ar tai ji?","o":[{"id":"a","text":"Paprašyti pasakyti šeimos slaptažodį"},{"id":"b","text":"Atsakyti savo DI balsu"},{"id":"c","text":"Iškart pervesti pinigus"},{"id":"d","text":"Nusiųsti savo nuotrauką"}]},{"id":"B14","t":"t5","q":"Kokia dažna DI dainos lietuviškai problema?","o":[{"id":"a","text":"Daina per tyli"},{"id":"b","text":"Daina visada atliekama angliškai"},{"id":"c","text":"Daina visada be melodijos"},{"id":"d","text":"Kirčiai ne vietoje ir keistas tarimas"}]},{"id":"B15","t":"t5","q":"Kaip galima apeiti netaisyklingą lietuvišką tarimą DI dainoje?","o":[{"id":"a","text":"Pridėti daugiau instrumentų"},{"id":"b","text":"Rinktis trumpesnius žodžius, rašyti pagal tarimą ar generuoti kitą variantą"},{"id":"c","text":"Tekstą parašyti didžiosiomis raidėmis"},{"id":"d","text":"Nieko – tarimo pakeisti negalima"}]}],"open":"Pasirink situaciją – rašinio rašymą su DI. Remdamasis 4 klausimais prieš naudojant DI, 2–3 sakiniais paaiškink, ar ir kaip DI čia tinka."},"C":{"questions":[{"id":"C01","t":"t1","q":"Kodėl DI gali „sugalvoti“ neegzistuojančią knygą ar straipsnį?","o":[{"id":"a","text":"Jis kopijuoja klaidas iš Vikipedijos"},{"id":"b","text":"Tokių knygų būna kitose šalyse"},{"id":"c","text":"Jis tyčia nori tave apgauti"},{"id":"d","text":"Jis kuria tikėtinai skambantį tekstą, o ne tikrina faktus"}]},{"id":"C02","t":"t1","q":"Kas yra žetonas (token)?","o":[{"id":"a","text":"Vienas pilnas sakinys"},{"id":"b","text":"Moneta, kuria mokama už DI"},{"id":"c","text":"DI programėlės slaptažodis"},{"id":"d","text":"Teksto gabalėlis – žodis ar jo dalis, su kuriuo dirba modelis"}]},{"id":"C03","t":"t1","q":"Kaip geriausiai patikrinti, ar DI nurodytas šaltinis tikras?","o":[{"id":"a","text":"Pažiūrėti, ar pavadinimas skamba moksliškai"},{"id":"b","text":"Paklausti to paties DI, ar šaltinis tikras"},{"id":"c","text":"Susirasti jį pačiam paieškoje ar bibliotekoje"},{"id":"d","text":"Patikėti, jei prie jo yra nuoroda"}]},{"id":"C04","t":"t2","q":"Kodėl verta duoti DI faktų lapą ir parašyti „naudok tik šiuos faktus“?","o":[{"id":"a","text":"DI tada atsako greičiau"},{"id":"b","text":"Lieka mažiau vietos spėjimams – DI rečiau prideda prasimanytų detalių"},{"id":"c","text":"Taip DI tampa ekspertu"},{"id":"d","text":"Be faktų lapo DI neveikia"}]},{"id":"C05","t":"t2","q":"Kas yra „pirma pats“?","o":[{"id":"a","text":"Pirma gauni DI atsakymą, paskui jį nusirašai"},{"id":"b","text":"Pirma pats ištrini senus pokalbius"},{"id":"c","text":"Pirma pasitikrini, ar DI įrankis veikia"},{"id":"d","text":"Pirma pats parašai savo dalį be DI, tik paskui prašai DI pastabų"}]},{"id":"C06","t":"t2","q":"Ką dažniausiai pakeičia vaidmuo užklausoje „Tu esi ekspertas“?","o":[{"id":"a","text":"Suteikia DI naujų žinių"},{"id":"b","text":"Panaikina visas klaidas"},{"id":"c","text":"Atsakymo toną, bet ne žinias"},{"id":"d","text":"Įjungia slaptą eksperto režimą"}]},{"id":"C07","t":"t3","q":"Ko NIEKADA nereikėtų įkelti į DI?","o":[{"id":"a","text":"Prašymo sugalvoti gimtadienio idėjų"},{"id":"b","text":"Klausimo apie Lietuvos istoriją"},{"id":"c","text":"Restorano meniu vertimo"},{"id":"d","text":"Kito žmogaus nuotraukos be jo sutikimo"}]},{"id":"C08","t":"t3","q":"Programėlė teisingai atpažįsta 95 % grybų. Kodėl pavojinga ja pasikliauti miške?","o":[{"id":"a","text":"Klaidos kaina – sveikata ar net gyvybė"},{"id":"b","text":"Grybai greitai keičiasi"},{"id":"c","text":"95 % – per mažai bet kokiam darbui"},{"id":"d","text":"Programėlė veikia per lėtai"}]},{"id":"C09","t":"t3","q":"Kodėl paprašyti DI paaiškinti fotosintezę prieš kontrolinį dažniausiai tinka?","o":[{"id":"a","text":"Taip nereikės mokytis pačiam"},{"id":"b","text":"Nėra asmens duomenų, klaidos kaina maža, o atsakymą gali patikrinti vadovėlyje"},{"id":"c","text":"Mokytojas to nesužinos"},{"id":"d","text":"DI apie biologiją niekada neklysta"}]},{"id":"C10","t":"t4","q":"Kur DI vaizduose dažnai pasitaiko klaidų?","o":[{"id":"a","text":"Rankos, pirštai ir užrašai"},{"id":"b","text":"Dangaus spalva"},{"id":"c","text":"Failo pavadinimas"},{"id":"d","text":"Vaizdo dydis"}]},{"id":"C11","t":"t4","q":"Koks patikimiausias būdas patikrinti, ar vaizdas tikras?","o":[{"id":"a","text":"Ieškoti kilmės ir pirminio šaltinio, pvz., atvirkštine vaizdų paieška"},{"id":"b","text":"Paklausti DI pokalbių roboto"},{"id":"c","text":"Pažiūrėti, kiek jis surinko „patinka“"},{"id":"d","text":"Atidžiai pažiūrėti akimis"}]},{"id":"C12","t":"t4","q":"Kodėl mūsų DI kūriniuose neturi būti realių žmonių veidų?","o":[{"id":"a","text":"Realūs veidai generuojami per lėtai"},{"id":"b","text":"DI nemoka piešti realių veidų"},{"id":"c","text":"Realūs veidai video nesimato"},{"id":"d","text":"Žmogus pats sprendžia dėl savo atvaizdo, o klastotė gali jam pakenkti"}]},{"id":"C13","t":"t5","q":"Kuris teiginys apie DI sukurtą dainą teisingas?","o":[{"id":"a","text":"DI dainas visada galima pardavinėti"},{"id":"b","text":"Galioja įrankio sąlygos – nemokamo plano dainos dažnai tik asmeniniam naudojimui"},{"id":"c","text":"Dainos autorius – DI įmonės direktorius"},{"id":"d","text":"Galiu ją naudoti kaip noriu, nes ją sukūrė DI"}]},{"id":"C14","t":"t5","q":"Kuris muzikos DI stiliaus aprašymas geriausias?","o":[{"id":"a","text":"„Gera daina“"},{"id":"b","text":"„Lėtas akustinis folkas, rami nuotaika, gitara ir smuikas“"},{"id":"c","text":"Tik dainos pavadinimas"},{"id":"d","text":"„Daina garsaus atlikėjo balsu“"}]},{"id":"C15","t":"t5","q":"Draugas „pokštui“ klonavo mokytojo balsą. Kaip geriausia pasielgti?","o":[{"id":"a","text":"Paskleisti įrašą, kad visi pasijuoktų"},{"id":"b","text":"Pasiūlyti padaryti dar tikroviškesnį"},{"id":"c","text":"Pasakyti, kad be sutikimo taip negalima – balsu galima apgauti kitus"},{"id":"d","text":"Nieko – tai tik pokštas"}]}],"open":"Pasirink vieną DI įrankį iš pamokų (tekstui, vaizdui ar garsui). Parašyk 2–3 sakinius: kam jį naudotum ir kaip patikrintum jo rezultatą."}}}/*END_QUIZ_DATA*/;
+const KEY = "jkm-06-klausimynas";
+const $ = id => document.getElementById(id);
+
+let S = load();
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.v === 1 && QUIZ.variants[s.variant]) return s;
+  } catch (e) {}
+  return null;
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function el(tag, attrs, text) {
+  const e = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function show() {
+  $("start").hidden = !!S;
+  $("quiz").hidden = !S || !!S.submitted;
+  $("done").hidden = !S || !S.submitted;
+  if (!S) return;
+  if (S.submitted) renderDone(); else renderQuiz();
+}
+
+function begin() {
+  const name = $("name").value.trim().replace(/\s+/g, " ");
+  const picked = document.querySelector("input[name=variant]:checked");
+  if (name.split(" ").length < 2) { $("startErr").textContent = "Įrašyk vardą ir pavardę."; return; }
+  if (!picked) { $("startErr").textContent = "Pasirink variantą, kurį pasakė mokytojas."; return; }
+  const variant = picked.value;
+  // Kiekvienam mokiniui atsakymų eilė sumaišoma ir įsimenama
+  const order = {};
+  QUIZ.variants[variant].questions.forEach(q => { order[q.id] = shuffle(q.o.map(o => o.id)); });
+  S = { v: 1, name, variant, started: new Date().toISOString(), order, answers: {}, open: "", submitted: null };
+  save();
+  show();
+}
+
+function renderQuiz() {
+  const V = QUIZ.variants[S.variant];
+  $("who").innerHTML = "";
+  $("who").append(el("b", {}, S.name), ` · ${S.variant} variantas`);
+  const box = $("questions");
+  box.innerHTML = "";
+  let lastTopic = null, n = 0;
+  V.questions.forEach(q => {
+    n++;
+    if (q.t !== lastTopic) {
+      lastTopic = q.t;
+      const T = QUIZ.topics[q.t];
+      const h = el("div", { class: "topic" });
+      h.append(el("h2", {}, T.title), el("small", {}, T.lesson));
+      box.append(h);
+    }
+    const fs = el("fieldset", { class: "q" });
+    const lg = el("legend");
+    lg.append(el("span", { class: "n" }, `${n}.`), q.q);
+    fs.append(lg);
+    const opts = Object.fromEntries(q.o.map(o => [o.id, o.text]));
+    (S.order[q.id] || q.o.map(o => o.id)).forEach(id => {
+      const lab = el("label", { class: "opt" });
+      const inp = el("input", { type: "radio", name: q.id, value: id });
+      if (S.answers[q.id] === id) inp.checked = true;
+      inp.addEventListener("change", () => { S.answers[q.id] = id; save(); count(); });
+      lab.append(inp, el("span", {}, opts[id]));
+      fs.append(lab);
+    });
+    box.append(fs);
+  });
+  $("openQ").textContent = V.open;
+  $("openA").value = S.open || "";
+  count();
+}
+
+function count() {
+  const total = QUIZ.variants[S.variant].questions.length;
+  const done = Object.keys(S.answers).length + (S.open.trim() ? 1 : 0);
+  $("count").textContent = `Atsakyta ${done} / ${total + 1}`;
+}
+
+function submit() {
+  const V = QUIZ.variants[S.variant];
+  const missing = V.questions.filter(q => !S.answers[q.id]).length + (S.open.trim() ? 0 : 1);
+  const msg = missing
+    ? `Neatsakyta klausimų: ${missing}. Pateikus atsakymų pakeisti nebegalėsi. Vis tiek pateikti?`
+    : "Pateikus atsakymų pakeisti nebegalėsi. Pateikti?";
+  if (!confirm(msg)) return;
+  S.submitted = new Date().toISOString();
+  save();
+  show();
+  scrollTo(0, 0);
+}
+
+function renderDone() {
+  const d = new Date(S.submitted);
+  $("doneText").textContent = `${S.name}, ${S.variant} variantas. Pateikta ${d.toLocaleString("lt-LT")}.`;
+  const ul = $("refs");
+  ul.innerHTML = "";
+  Object.values(QUIZ.topics).forEach(T => {
+    const li = el("li");
+    li.append(el("b", {}, T.title), " ", el("small", {}, `(${T.lesson})`), el("br"));
+    T.refs.forEach((r, i) => {
+      if (i) li.append(" · ");
+      li.append(el("a", { href: r.url, target: "_blank", rel: "noopener" }, r.title));
+    });
+    ul.append(li);
+  });
+}
+
+$("begin").addEventListener("click", begin);
+$("openA").addEventListener("input", e => { S.open = e.target.value; save(); count(); });
+$("submit").addEventListener("click", submit);
+$("reset").addEventListener("click", () => {
+  if (!confirm("Ištrinti visus atsakymus ir pradėti iš naujo?")) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  S = null;
+  show();
+});
+
+show();
+</script>
+</body>
+</html>

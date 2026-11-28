@@ -16,6 +16,10 @@ JKM pamokų interaktyvios užduotys
 - [3 pamoka · Sauga su DI](03-sauga-su-di/index.html) – dešimtoko Luko „Facebook“ puslapio ir sienos kopijoje prikabink komentarus prie probleminių saugumo ir DI vietų; suvedus mokytojo slaptažodį atidaromi tikrieji atsakymai.
 - [3 pamoka · Padėk klasiokei](03-padek-klasiokei/index.html) – interaktyviame pokalbyje atrašyk klasiokei, iš kurios nuotraukų su DI sugeneravo nepadorių scenų ir reikalauja išpirkos, sudaryk pirmųjų valandų veiksmų planą ir reaguok, kai klastotės ima plisti mokykloje; mygtukas „Tikrinti“ pateikia patarimus, o suvedus mokytojo slaptažodį atidaromi pavyzdiniai atsakymai.
 
+### Kartojimas
+
+- [1–6 pamokos · Klausimynas](06-klausimynas/index.html) – kartojimo klausimynas (DI pagrindai, užklausos, saugumas, vaizdas ir video, garsas), 3 variantai po 15 klausimų ir atviras klausimas. Pateikus atsakymai užrakinami, rezultatas nerodomas; mokinys atsisiunčia failą mokytojui. Teisingų atsakymų puslapyje nėra – raktas laikomas atskirai pas mokytoją.
+
 ## Progresas
 
 Kiekviena užduotis saugo progresą naršyklėje (localStorage, raktai `jkm-…`). Mygtukas „Iš naujo“ ištrina užduoties progresą. Pradiniame puslapyje visą progresą galima išsaugoti į failą ir vėliau įkelti. Kiekvienoje užduotyje mygtukas „Atsisiųsti atsakymus“ išsaugo tik tos užduoties atsakymus; „Įkelti atsakymus“ juos grąžina. Tokį failą galima įkelti ir pradiniame puslapyje (kitų užduočių progresas lieka).
